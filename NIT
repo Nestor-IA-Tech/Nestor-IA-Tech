@@ -1,0 +1,57 @@
+    let texte = e.results[0][0].transcript;
+    document.getElementById('question').value = texte;
+    envoyerMessage();
+  };
+}
+
+// --- VOCAL : NESTOR PARLE ---
+function ecouter(){
+  let messages = document.querySelectorAll('div');
+  let dernier = messages[messages.length - 1];
+  let texte = dernier ? dernier.innerText : "Bonjour, je suis Nestor IA";
+  let voix = new SpeechSynthesisUtterance(texte);
+  voix.lang = 'fr-FR';
+  speechSynthesis.speak(voix);
+} 
+  let dernierMessage = document.querySelector('.message-ia:last-child');
+  if(dernierMessage) {
+    let voix = new SpeechSynthesisUtterance(dernierMessage.innerText);
+    voix.lang = 'fr-FR';
+    speechSynthesis.speak(voix);
+  }
+// --- QUIZ NESTOR SANS PROMPT ---
+let questionsQuiz = [
+  {q:"C'est quoi l'ADN ?", choix:"A) Le plan de la vie / B) Un caillou / C) Une voiture", bonne:"a"},
+  {q:"H2O c'est quoi ?", choix:"A) L'eau / B) Le feu / C) Le sel", bonne:"a"},
+  {q:"2 + 2 x 3 = ?", choix:"A) 12 / B) 8 / C) 10", bonne:"b"}
+];
+let indexQuiz = 0;
+let scoreQuiz = 0;
+let enQuiz = false;
+
+function lancerQuiz() {
+  indexQuiz = 0; scoreQuiz = 0; enQuiz = true;
+  let chat = document.getElementById('chat') || document.querySelector('div');
+  alert("🏆 Quiz lancé ! Réponds par A, B ou C dans la case en bas !");
+  // On affiche la 1ère question dans la case
+  document.getElementById('q').value = "";
+  document.getElementById('q').placeholder = questionsQuiz[0].q + " | " + questionsQuiz[0].choix;
+}
+
+function verifierQuiz(reponse) {
+  let qq = questionsQuiz[indexQuiz];
+  if(reponse.toLowerCase().trim() == qq.bonne) {
+    scoreQuiz++;
+    alert("✅ Bravo ! Bonne réponse !");
+  } else {
+    alert("❌ Oups ! C'était : " + qq.bonne.toUpperCase());
+  }
+  indexQuiz++;
+  if(indexQuiz >= questionsQuiz.length) {
+    enQuiz = false;
+    alert("🏆 QUIZ FINI ! Ton score : " + scoreQuiz + " / " + questionsQuiz.length);
+    document.getElementById('q').placeholder = "Ecris ici...";
+  } else {
+    let suivant = questionsQuiz[indexQuiz];
+    document.getElementById('q').placeholder = suivant.q + " | " + suivant.choix;
+  }
